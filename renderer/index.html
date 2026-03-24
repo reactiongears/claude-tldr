@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude TLDR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="titlebar" id="titlebar">Claude TLDR</div>
+
+  <!-- Setup / Settings Screen -->
+  <div id="setup-screen" class="screen hidden">
+    <div class="setup-card">
+      <h1>Claude TLDR</h1>
+      <p>Choose how to connect to Claude:</p>
+
+      <div class="mode-toggle">
+        <button id="mode-cli-btn" class="mode-btn active">Claude Subscription (CLI)</button>
+        <button id="mode-api-btn" class="mode-btn">API Key</button>
+      </div>
+
+      <div id="cli-setup">
+        <p class="setup-desc">Uses your existing Claude subscription via the Claude Code CLI. No API key needed.</p>
+        <code class="code-block">npm install -g @anthropic-ai/claude-code</code>
+        <p class="hint">For YouTube transcripts, also run:</p>
+        <code class="code-block">pip3 install youtube-transcript-api</code>
+        <div id="cli-status" class="cli-status"></div>
+      </div>
+
+      <div id="api-setup" class="hidden">
+        <p class="setup-desc">Use your Anthropic API key directly. Get one at console.anthropic.com.</p>
+        <input type="password" id="api-key-input" placeholder="sk-ant-..." />
+        <p class="hint">Your key is stored locally on your machine only.</p>
+      </div>
+
+      <button id="setup-continue-btn">Continue</button>
+    </div>
+  </div>
+
+  <!-- Main App Layout -->
+  <div id="app-layout" class="app-layout hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <button id="new-chat-btn" class="new-chat-btn">+ New</button>
+      <div id="history-list" class="history-list"></div>
+      <button id="settings-btn" class="settings-btn">Settings</button>
+    </aside>
+
+    <!-- Main Panel -->
+    <div class="main-panel">
+
+      <!-- Input Screen -->
+      <div id="input-screen" class="panel-screen">
+        <div class="input-container">
+          <h2>What do you want to explore?</h2>
+          <p class="subtitle">Paste a transcript, website URL, or YouTube link</p>
+          <textarea id="content-input" placeholder="Paste text, a URL, or a YouTube link here..."></textarea>
+          <div class="input-actions">
+            <span id="input-type-badge" class="badge"></span>
+            <button id="load-btn">Load Content</button>
+          </div>
+          <div id="input-error" class="error hidden"></div>
+        </div>
+      </div>
+
+      <!-- Chat Screen -->
+      <div id="chat-screen" class="panel-screen hidden">
+        <div class="chat-header">
+          <div id="content-label" class="content-label"></div>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <div class="chat-input-bar">
+          <input type="text" id="chat-input" placeholder="Ask a question about this content..." />
+          <button id="send-btn">Send</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
