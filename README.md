@@ -4,6 +4,10 @@
 
 A sleek desktop app that lets you paste YouTube links, website URLs, or raw transcripts — then chat with Claude to extract the insights without watching a single minute of video.
 
+<p align="center">
+  <img src="assets/screenshot.png" alt="Claude TLDR" width="700" />
+</p>
+
 ---
 
 ## How It Works
